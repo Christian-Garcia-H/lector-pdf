@@ -1,0 +1,20 @@
+{
+  "name": "Folio Técnico — Biblioteca de estudio",
+  "short_name": "Folio Técnico",
+  "description": "Biblioteca virtual para leer y estudiar libros técnicos de ingeniería en PDF sin conexión.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4EFE6",
+  "theme_color": "#F4EFE6",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

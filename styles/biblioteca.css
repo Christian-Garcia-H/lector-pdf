@@ -1,0 +1,332 @@
+/* ==========================================================================
+   biblioteca.css — Pantalla de inicio: cabecera sobria, seguir leyendo,
+   filtros de estantes, cuadrícula de portadas, lista y barra inferior.
+   ========================================================================== */
+
+.bib {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-top: var(--seguro-arriba);
+  padding-bottom: calc(68px + var(--seguro-abajo));
+}
+
+.bib__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.bib__marca {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bib__cuerpo {
+  flex: 1;
+  padding: var(--espacio-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Sección Seguir leyendo */
+.bib__seccion-titulo {
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-tinta-secundaria);
+  margin-bottom: var(--espacio-2);
+}
+
+.seguir-leyendo {
+  display: flex;
+  gap: var(--espacio-4);
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-elevada);
+  text-align: left;
+  width: 100%;
+  align-items: center;
+}
+
+.seguir-leyendo:active {
+  background-color: var(--color-superficie);
+}
+
+.seguir-leyendo__portada {
+  width: 64px;
+  height: 88px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-linea);
+  background-color: var(--color-superficie);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seguir-leyendo__portada img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.seguir-leyendo__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+}
+
+.seguir-leyendo__titulo {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-lg);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.seguir-leyendo__meta {
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-secundaria);
+}
+
+/* Controles de búsqueda, orden y vista */
+.bib__controles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.bib__fila-filtros {
+  display: flex;
+  gap: var(--espacio-2);
+  align-items: center;
+}
+
+.bib__select {
+  flex: 1;
+  min-height: var(--tactil-min);
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-elevada);
+  font-size: var(--texto-sm);
+}
+
+/* Estantes por materia (scroll horizontal discreto) */
+.estantes {
+  display: flex;
+  gap: var(--espacio-2);
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.estantes::-webkit-scrollbar {
+  display: none;
+}
+
+.estante-chip {
+  min-height: 40px;
+  padding: 0 var(--espacio-3);
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  background-color: transparent;
+  font-size: var(--texto-sm);
+  white-space: nowrap;
+  color: var(--color-tinta-secundaria);
+}
+
+.estante-chip[aria-pressed="true"] {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-acento-tinta);
+}
+
+/* Cuadrícula de portadas (2 columnas en 360px) */
+.libros-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-4) var(--espacio-3);
+}
+
+@media (min-width: 560px) {
+  .libros-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 840px) {
+  .libros-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.libro-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.libro-item__abrir {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  text-align: left;
+  width: 100%;
+}
+
+.libro-item__portada {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-sm);
+  background-color: var(--color-superficie);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.libro-item__portada img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.libro-item__sello {
+  position: absolute;
+  bottom: var(--espacio-1);
+  left: var(--espacio-1);
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-linea-fuerte);
+  padding: 1px 5px;
+  font-size: 11px;
+  color: var(--color-tinta-secundaria);
+}
+
+.libro-item__cabecera-texto {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-1);
+}
+
+.libro-item__titulo {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-base);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.libro-item__autor {
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-secundaria);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.libro-item__pie {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-suave);
+}
+
+/* Vista alternativa en lista */
+.libros-lista {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-linea);
+}
+
+.libros-lista .libro-item {
+  flex-direction: row;
+  align-items: center;
+  padding: var(--espacio-3) 0;
+  border-bottom: 1px solid var(--color-linea);
+  gap: var(--espacio-3);
+}
+
+.libros-lista .libro-item__abrir {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--espacio-3);
+  flex: 1;
+  min-width: 0;
+}
+
+.libros-lista .libro-item__portada {
+  width: 48px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.libros-lista .libro-item__datos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Estado vacío */
+.bib__vacio {
+  padding: var(--espacio-6) var(--espacio-4);
+  border-top: 1px solid var(--color-linea);
+  border-bottom: 1px solid var(--color-linea);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  align-items: flex-start;
+}
+
+.bib__vacio-titulo {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-lg);
+}
+
+/* Barra inferior fija al alcance del pulgar */
+.bib__barra-inferior {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-barras);
+  background-color: var(--color-fondo);
+  border-top: 1px solid var(--color-linea-fuerte);
+  padding: var(--espacio-2) var(--espacio-4) calc(var(--espacio-2) + var(--seguro-abajo));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.bib__barra-inferior .btn--primario {
+  flex: 1;
+  max-width: 280px;
+}

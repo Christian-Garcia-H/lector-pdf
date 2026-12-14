@@ -1,0 +1,466 @@
+/* ==========================================================================
+   lector.css — Visor PDF en modo original y modo lectura (reflow),
+   enlaces sobre página, figura fijada, recorte y vista de tableta.
+   ========================================================================== */
+
+.lector {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-lienzo-lector);
+  overflow: hidden;
+}
+
+.lector--modo-lectura {
+  background-color: var(--color-fondo);
+}
+
+/* Barra superior (oculta al leer) */
+.lector__barra-sup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-barras);
+  background-color: var(--color-fondo);
+  border-bottom: 1px solid var(--color-linea-fuerte);
+  padding: var(--seguro-arriba) var(--espacio-2) 0;
+  min-height: calc(56px + var(--seguro-arriba));
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  transition: transform 160ms ease;
+}
+
+.lector__titulo {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lector--barras-ocultas .lector__barra-sup {
+  transform: translateY(-110%);
+}
+
+/* Botón flotante "Volver a donde estaba" tras seguir un enlace interno */
+.lector__volver-enlace {
+  position: fixed;
+  top: calc(64px + var(--seguro-arriba));
+  right: var(--espacio-3);
+  z-index: calc(var(--z-barras) + 1);
+  min-height: 40px;
+  padding: 0 var(--espacio-3);
+  background-color: var(--color-acento);
+  color: var(--color-acento-tinta);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+
+/* Franja de figura fijada arriba mientras se lee su explicación */
+.lector__figura-fijada {
+  position: relative;
+  z-index: calc(var(--z-barras) - 2);
+  margin-top: var(--seguro-arriba);
+  background-color: var(--color-superficie-elevada);
+  border-bottom: 1px solid var(--color-linea-fuerte);
+  display: flex;
+  flex-direction: column;
+  max-height: 36dvh;
+}
+
+.lector__figura-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px var(--espacio-2) 2px var(--espacio-3);
+  border-bottom: 1px solid var(--color-linea);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-secundaria);
+}
+
+.lector__figura-visor {
+  overflow: auto;
+  padding: var(--espacio-2);
+  display: flex;
+  justify-content: center;
+  background-color: #FFFFFF;
+}
+
+.lector__figura-visor img {
+  max-width: 100%;
+  max-height: 28dvh;
+  object-fit: contain;
+  display: block;
+}
+
+/* Distribución principal (con panel lateral opcional en tabletas >= 900px) */
+.lector__cuerpo {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lector__panel-lateral {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .lector__panel-lateral:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    width: 340px;
+    flex-shrink: 0;
+    border-left: 1px solid var(--color-linea-fuerte);
+    background-color: var(--color-fondo);
+    padding-top: calc(56px + var(--seguro-arriba));
+    padding-bottom: calc(108px + var(--seguro-abajo));
+    overflow-y: auto;
+  }
+}
+
+/* Zona desplazable de páginas */
+.lector__lienzo {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(64px + var(--seguro-arriba)) var(--espacio-2) calc(124px + var(--seguro-abajo));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.lector--modo-lectura .lector__lienzo {
+  overflow-x: hidden;
+  padding-left: var(--lectura-margen);
+  padding-right: var(--lectura-margen);
+}
+
+/* Contenedor de página en modo original */
+.lector__pagina {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-linea-fuerte);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lector__pagina canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lector__pagina-placeholder {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  color: #6B655B;
+  user-select: none;
+}
+
+/* Capa de enlaces clicables sobre la página original */
+.lector__capa-enlaces {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lector__enlace-zona {
+  position: absolute;
+  pointer-events: auto;
+  border-bottom: 1px solid rgba(47, 93, 80, 0.35);
+  background-color: rgba(47, 93, 80, 0.04);
+  cursor: pointer;
+}
+
+.lector__enlace-zona:active {
+  background-color: rgba(47, 93, 80, 0.18);
+}
+
+/* --- Modo lectura (Reflow) --- */
+.lector__pagina--reflow {
+  background-color: var(--color-fondo);
+  border: none;
+  border-bottom: 1px solid var(--color-linea);
+  width: 100% !important;
+  max-width: 68ch;
+  height: auto !important;
+  min-height: 240px;
+  display: block;
+  overflow: visible;
+  padding: var(--espacio-4) 0;
+  color: var(--color-tinta);
+  font-family: var(--fuente-lectura);
+  font-size: var(--lectura-tamano);
+  line-height: var(--lectura-interlineado);
+  word-break: break-word;
+}
+
+.reflow__num-pag {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-suave);
+  margin-bottom: var(--espacio-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reflow__h2 {
+  font-family: var(--fuente-lectura);
+  font-size: 1.32em;
+  line-height: 1.3;
+  margin: var(--espacio-4) 0 var(--espacio-2);
+  font-weight: 600;
+}
+
+.reflow__h3 {
+  font-family: var(--fuente-lectura);
+  font-size: 1.12em;
+  line-height: 1.35;
+  margin: var(--espacio-3) 0 var(--espacio-2);
+  font-weight: 600;
+}
+
+.reflow__p {
+  margin: 0 0 0.85em;
+  text-align: left;
+}
+
+.reflow__recorte {
+  margin: var(--espacio-3) 0;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-sm);
+  background-color: #FFFFFF;
+  overflow: hidden;
+}
+
+.reflow__recorte img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.reflow__recorte-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-1);
+  padding: var(--espacio-1) var(--espacio-2);
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-linea);
+  font-family: var(--fuente-ui);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-secundaria);
+}
+
+.reflow__recorte-acciones {
+  display: flex;
+  gap: var(--espacio-1);
+}
+
+.reflow__recorte-btn {
+  min-height: 36px;
+  padding: 0 var(--espacio-2);
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-sm);
+  background-color: var(--color-superficie-elevada);
+  font-size: var(--texto-xs);
+}
+
+.reflow__enlaces-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-3);
+  padding-top: var(--espacio-2);
+  border-top: 1px dashed var(--color-linea);
+  font-family: var(--fuente-ui);
+  font-size: var(--texto-xs);
+}
+
+.reflow__enlace-pill {
+  color: var(--color-acento);
+  text-decoration: underline;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.reflow__aviso-original {
+  font-family: var(--fuente-ui);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-secundaria);
+  background-color: var(--color-superficie);
+  border-left: 3px solid var(--color-aviso);
+  padding: var(--espacio-2) var(--espacio-3);
+  margin-bottom: var(--espacio-2);
+}
+
+/* Marcas de resaltado en texto de modo lectura */
+mark.resaltado {
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+  border-bottom: 2px solid transparent;
+}
+mark.resaltado--definicion { background-color: var(--resaltado-definicion); border-bottom-color: var(--resaltado-definicion-borde); }
+mark.resaltado--formula { background-color: var(--resaltado-formula); border-bottom-color: var(--resaltado-formula-borde); }
+mark.resaltado--importante { background-color: var(--resaltado-importante); border-bottom-color: var(--resaltado-importante-borde); }
+mark.resaltado--duda { background-color: var(--resaltado-duda); border-bottom-color: var(--resaltado-duda-borde); }
+
+/* Barra flotante de selección de texto */
+.lector__barra-seleccion {
+  position: fixed;
+  bottom: calc(116px + var(--seguro-abajo));
+  left: var(--espacio-3);
+  right: var(--espacio-3);
+  max-width: 520px;
+  margin: 0 auto;
+  z-index: calc(var(--z-barras) + 2);
+  background-color: var(--color-superficie-elevada);
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.color-punto {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--color-linea-fuerte);
+}
+.color-punto--definicion { background-color: var(--resaltado-definicion-borde); }
+.color-punto--formula { background-color: var(--resaltado-formula-borde); }
+.color-punto--importante { background-color: var(--resaltado-importante-borde); }
+.color-punto--duda { background-color: var(--resaltado-duda-borde); }
+
+/* Indicador discreto de página y Pomodoro */
+.lector__pie-discreto {
+  position: fixed;
+  bottom: calc(var(--espacio-2) + var(--seguro-abajo));
+  right: var(--espacio-3);
+  z-index: calc(var(--z-barras) - 1);
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-sm);
+  padding: 2px 8px;
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-secundaria);
+  pointer-events: none;
+}
+
+/* Barra inferior al alcance del pulgar */
+.lector__barra-inf {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-barras);
+  background-color: var(--color-fondo);
+  border-top: 1px solid var(--color-linea-fuerte);
+  padding: var(--espacio-1) var(--espacio-2) calc(var(--espacio-2) + var(--seguro-abajo));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 160ms ease;
+}
+
+.lector--barras-ocultas .lector__barra-inf {
+  transform: translateY(110%);
+}
+
+.lector__deslizador-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: 0 var(--espacio-1);
+}
+
+.lector__rango {
+  flex: 1;
+  height: 28px;
+  accent-color: var(--color-acento);
+}
+
+.lector__controles-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lector__controles-fila::-webkit-scrollbar { display: none; }
+
+.lector__grupo-zoom {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.lector__zoom-valor {
+  min-width: 40px;
+  text-align: center;
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-secundaria);
+}
+
+/* Estado de depuración */
+.lector__depuracion {
+  position: fixed;
+  top: calc(60px + var(--seguro-arriba));
+  left: var(--espacio-2);
+  z-index: var(--z-barras);
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-linea-fuerte);
+  padding: 4px 8px;
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  color: var(--color-tinta);
+  pointer-events: none;
+}
+
+/* Recorte interactivo sobre una página */
+.recorte-visor {
+  position: relative;
+  display: inline-block;
+  touch-action: none;
+  user-select: none;
+  max-width: 100%;
+}
+
+.recorte-visor canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-linea-fuerte);
+}
+
+.recorte-caja {
+  position: absolute;
+  border: 2px solid var(--color-acento);
+  background-color: rgba(47, 93, 80, 0.14);
+  pointer-events: none;
+}

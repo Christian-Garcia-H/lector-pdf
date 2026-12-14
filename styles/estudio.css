@@ -1,0 +1,187 @@
+/* ==========================================================================
+   estudio.css — Estilos sobrios para cuaderno, índice, búsqueda,
+   tarjetas Leitner, formulario de ecuaciones, Pomodoro y asistente de IA.
+   ========================================================================== */
+
+.pestanas {
+  display: flex;
+  border-bottom: 1px solid var(--color-linea);
+  gap: var(--espacio-1);
+}
+
+.pestana {
+  flex: 1;
+  min-height: 44px;
+  font-size: var(--texto-sm);
+  color: var(--color-tinta-secundaria);
+  border-bottom: 2px solid transparent;
+}
+
+.pestana[aria-selected="true"] {
+  color: var(--color-tinta);
+  font-weight: 600;
+  border-bottom-color: var(--color-acento);
+}
+
+/* Lista de elementos (índice, resultados de búsqueda, notas, marcadores) */
+.lista-editorial {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-linea);
+}
+
+.item-editorial {
+  padding: var(--espacio-3) 0;
+  border-bottom: 1px solid var(--color-linea);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+}
+
+.item-editorial__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.item-editorial__cita {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-base);
+  line-height: 1.45;
+  padding-left: var(--espacio-3);
+  border-left: 3px solid var(--color-linea-fuerte);
+}
+
+.item-editorial__cita--definicion { border-left-color: var(--resaltado-definicion-borde); }
+.item-editorial__cita--formula { border-left-color: var(--resaltado-formula-borde); }
+.item-editorial__cita--importante { border-left-color: var(--resaltado-importante-borde); }
+.item-editorial__cita--duda { border-left-color: var(--resaltado-duda-borde); }
+
+.item-editorial__nota {
+  font-size: var(--texto-sm);
+  color: var(--color-tinta-secundaria);
+  padding-left: var(--espacio-3);
+}
+
+/* Índice anidado */
+.indice-item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) 0;
+  border-bottom: 1px solid var(--color-linea);
+  text-align: left;
+  font-size: var(--texto-sm);
+}
+
+/* Tarjeta de repaso Leitner */
+.tarjeta-repaso {
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-elevada);
+  padding: var(--espacio-5) var(--espacio-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.tarjeta-repaso__etiqueta {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-suave);
+  text-transform: uppercase;
+}
+
+.tarjeta-repaso__texto {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-lg);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+/* Ecuación del formulario */
+.formula-item {
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-elevada);
+  overflow: hidden;
+}
+
+.formula-item__img {
+  background-color: #FFFFFF;
+  padding: var(--espacio-2);
+  border-bottom: 1px solid var(--color-linea);
+  display: flex;
+  justify-content: center;
+}
+
+.formula-item__img img {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+.formula-item__cuerpo {
+  padding: var(--espacio-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+}
+
+/* Indicador discreto de Pomodoro en barra superior */
+.pomodoro-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  min-height: 36px;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-sm);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta);
+}
+
+/* Respuesta de IA claramente marcada para verificación */
+.ia-respuesta {
+  border: 1px solid var(--color-linea-fuerte);
+  border-left: 3px solid var(--color-acento);
+  border-radius: var(--radio-sm);
+  background-color: var(--color-superficie-elevada);
+  padding: var(--espacio-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.ia-respuesta__marca {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  color: var(--color-tinta-secundaria);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--espacio-1);
+}
+
+.ia-respuesta__texto {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-base);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+/* Imagen ampliada a pantalla completa */
+.visor-imagen {
+  max-width: 100%;
+  max-height: 72dvh;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+}

@@ -1,0 +1,332 @@
+/* ==========================================================================
+   components.css — Notificaciones no bloqueantes, paneles inferiores (bottom
+   sheets), diálogos y controles de ajustes.
+   ========================================================================== */
+
+/* --- Capa de notificaciones --- */
+.capa-notificaciones {
+  position: fixed;
+  top: calc(var(--seguro-arriba) + var(--espacio-2));
+  left: var(--espacio-3);
+  right: var(--espacio-3);
+  z-index: var(--z-notificaciones);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  pointer-events: none;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.aviso {
+  pointer-events: auto;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-linea-fuerte);
+  border-left-width: 4px;
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie-elevada);
+  color: var(--color-tinta);
+}
+
+.aviso--info {
+  border-left-color: var(--color-info);
+  background-color: var(--color-fondo-info);
+}
+
+.aviso--warn {
+  border-left-color: var(--color-aviso);
+  background-color: var(--color-fondo-aviso);
+}
+
+.aviso--error {
+  border-left-color: var(--color-error);
+  background-color: var(--color-fondo-error);
+}
+
+.aviso__cuerpo {
+  flex: 1;
+  text-align: left;
+  padding: var(--espacio-3);
+  min-height: var(--tactil-min);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.aviso__cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  font-size: var(--texto-xs);
+  font-family: var(--fuente-mono);
+  color: var(--color-tinta-secundaria);
+}
+
+.aviso__contador {
+  padding: 1px 6px;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--color-linea-fuerte);
+  background-color: var(--color-fondo);
+  font-weight: 600;
+}
+
+.aviso__mensaje {
+  font-size: var(--texto-sm);
+  color: var(--color-tinta);
+  line-height: 1.35;
+}
+
+.aviso__cerrar {
+  min-width: var(--tactil-min);
+  min-height: var(--tactil-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-tinta-secundaria);
+  border-left: 1px solid var(--color-linea);
+}
+
+/* --- Paneles inferiores (bottom sheets) --- */
+.capa-paneles {
+  position: relative;
+  z-index: var(--z-paneles);
+}
+
+.panel-fondo {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-velo);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: var(--z-paneles);
+}
+
+.panel {
+  background-color: var(--color-fondo);
+  border-top: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-lg) var(--radio-lg) 0 0;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--seguro-abajo);
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.panel__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espacio-2) var(--espacio-2) var(--espacio-2) var(--espacio-4);
+  border-bottom: 1px solid var(--color-linea);
+  min-height: 56px;
+}
+
+.panel__titulo {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+.panel__contenido {
+  overflow-y: auto;
+  padding: var(--espacio-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.panel__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  justify-content: flex-end;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-top: 1px solid var(--color-linea);
+}
+
+/* Lista de opciones dentro de un panel */
+.menu-lista {
+  display: flex;
+  flex-direction: column;
+  margin: calc(var(--espacio-4) * -1);
+}
+
+.menu-lista__item {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: 52px;
+  padding: 0 var(--espacio-4);
+  border-bottom: 1px solid var(--color-linea);
+  text-align: left;
+  font-size: var(--texto-base);
+}
+
+.menu-lista__item:last-child {
+  border-bottom: none;
+}
+
+.menu-lista__item:active {
+  background-color: var(--color-superficie);
+}
+
+.menu-lista__item--peligro {
+  color: var(--color-error);
+}
+
+/* Detalle técnico y registros */
+.bloque-codigo {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-3);
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 40dvh;
+  overflow-y: auto;
+}
+
+/* Alerta informativa en línea (escaneado, contraste, almacenamiento) */
+.nota-alerta {
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-linea-fuerte);
+  border-left: 3px solid var(--color-aviso);
+  border-radius: var(--radio-sm);
+  background-color: var(--color-fondo-aviso);
+  font-size: var(--texto-sm);
+  line-height: 1.45;
+}
+
+.nota-alerta--info {
+  border-left-color: var(--color-info);
+  background-color: var(--color-fondo-info);
+}
+
+/* Grupos en Ajustes */
+.ajustes-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  padding-bottom: var(--espacio-4);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.ajustes-seccion:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ajustes-seccion__titulo {
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-tinta-secundaria);
+  font-weight: 600;
+}
+
+.fila-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  min-height: var(--tactil-min);
+}
+
+.selector-segmentado {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-md);
+  overflow: hidden;
+}
+
+.selector-segmentado__op {
+  min-height: var(--tactil-min);
+  padding: 0 var(--espacio-2);
+  font-size: var(--texto-sm);
+  border-right: 1px solid var(--color-linea);
+  background-color: var(--color-superficie-elevada);
+}
+
+.selector-segmentado__op:last-child {
+  border-right: none;
+}
+
+.selector-segmentado__op[aria-pressed="true"] {
+  background-color: var(--color-acento);
+  color: var(--color-acento-tinta);
+  font-weight: 500;
+}
+
+/* Tabla simple de estado de módulos y registros */
+.lista-registro {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.registro-item {
+  padding: var(--espacio-2) var(--espacio-3);
+  border-bottom: 1px solid var(--color-linea);
+  font-size: var(--texto-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.registro-item:last-child {
+  border-bottom: none;
+}
+
+.registro-item__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--fuente-mono);
+  color: var(--color-tinta-secundaria);
+}
+
+.etiqueta-estado {
+  font-family: var(--fuente-mono);
+  font-size: var(--texto-xs);
+  padding: 2px 6px;
+  border: 1px solid var(--color-linea-fuerte);
+  border-radius: var(--radio-sm);
+}
+
+/* Barra de progreso delgada */
+.barra-progreso {
+  height: 4px;
+  width: 100%;
+  background-color: var(--color-linea);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barra-progreso__relleno {
+  height: 100%;
+  background-color: var(--color-acento);
+  width: 0%;
+}
+
+/* En tabletas o pantallas amplias, los paneles se centran con margen */
+@media (min-width: 720px) {
+  .panel-fondo {
+    justify-content: center;
+    padding: var(--espacio-5);
+  }
+  .panel {
+    border: 1px solid var(--color-linea-fuerte);
+    border-radius: var(--radio-lg);
+  }
+}

@@ -1,0 +1,126 @@
+/* ==========================================================================
+   tokens.css — Única fuente de verdad para colores, temas, tipografía y medidas.
+   Todos los colores de la aplicación provienen de estas variables CSS.
+   ========================================================================== */
+
+:root {
+  /* Paleta base (Tema claro: papel y tinta) */
+  --color-fondo: #F4EFE6;
+  --color-superficie: #ECE5D8;
+  --color-superficie-elevada: #FAF7F1;
+  --color-tinta: #22201C;
+  --color-tinta-secundaria: #5C574E;
+  --color-tinta-suave: #7A7469;
+  --color-acento: #2F5D50;
+  --color-acento-tinta: #F4EFE6;
+  --color-linea: #D8D0C2;
+  --color-linea-fuerte: #BFB5A4;
+
+  /* Estados semánticos */
+  --color-info: #2F5D50;
+  --color-aviso: #8C5A1E;
+  --color-error: #8F2D24;
+  --color-fondo-aviso: #F5EBD8;
+  --color-fondo-error: #F6E4E1;
+  --color-fondo-info: #E4ECE9;
+
+  /* 4 colores de resaltado (sobrios, legibles sobre papel) */
+  --resaltado-definicion: rgba(47, 93, 80, 0.22);
+  --resaltado-definicion-borde: #2F5D50;
+  --resaltado-formula: rgba(58, 91, 122, 0.22);
+  --resaltado-formula-borde: #3A5B7A;
+  --resaltado-importante: rgba(181, 127, 36, 0.24);
+  --resaltado-importante-borde: #9A6716;
+  --resaltado-duda: rgba(164, 66, 52, 0.22);
+  --resaltado-duda-borde: #A44234;
+
+  /* Fondo del lienzo del lector */
+  --color-lienzo-lector: #E5DEC9;
+  --color-velo: rgba(34, 32, 28, 0.45);
+
+  /* Tipografía y lectura */
+  --fuente-lectura: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --fuente-ui: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fuente-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Parámetros ajustables por el usuario para modo lectura */
+  --lectura-tamano: 18px;
+  --lectura-interlineado: 1.65;
+  --lectura-margen: 18px;
+
+  /* Escala tipográfica */
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.1875rem;
+  --texto-xl: 1.5rem;
+
+  /* Espaciado y geometría */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 24px;
+  --espacio-6: 32px;
+
+  --radio-sm: 2px;
+  --radio-md: 4px;
+  --radio-lg: 6px;
+
+  /* Zonas táctiles y áreas seguras */
+  --tactil-min: 48px;
+  --seguro-arriba: env(safe-area-inset-top, 0px);
+  --seguro-abajo: env(safe-area-inset-bottom, 0px);
+  --seguro-izq: env(safe-area-inset-left, 0px);
+  --seguro-der: env(safe-area-inset-right, 0px);
+
+  /* Capas */
+  --z-base: 1;
+  --z-barras: 20;
+  --z-paneles: 40;
+  --z-notificaciones: 60;
+}
+
+/* Tema Sepia */
+:root[data-tema="sepia"] {
+  --color-fondo: #EFE5D1;
+  --color-superficie: #E5D7BC;
+  --color-superficie-elevada: #F5ECD9;
+  --color-tinta: #2B2318;
+  --color-tinta-secundaria: #5F513E;
+  --color-tinta-suave: #7D6D57;
+  --color-acento: #2F5D50;
+  --color-acento-tinta: #F5ECD9;
+  --color-linea: #CFC0A3;
+  --color-linea-fuerte: #B5A384;
+  --color-lienzo-lector: #DFD0B4;
+  --color-fondo-aviso: #EFE0BF;
+  --color-fondo-error: #F0D9D2;
+  --color-fondo-info: #DCE5DE;
+}
+
+/* Tema Oscuro */
+:root[data-tema="oscuro"] {
+  --color-fondo: #191816;
+  --color-superficie: #22201D;
+  --color-superficie-elevada: #2A2824;
+  --color-tinta: #E8E2D5;
+  --color-tinta-secundaria: #B3AA9B;
+  --color-tinta-suave: #8B8376;
+  --color-acento: #5FA08D;
+  --color-acento-tinta: #141716;
+  --color-linea: #35322C;
+  --color-linea-fuerte: #4B473F;
+  --color-lienzo-lector: #121110;
+  --color-velo: rgba(0, 0, 0, 0.65);
+  --color-info: #6DB5A0;
+  --color-aviso: #D9A45B;
+  --color-error: #DE6F63;
+  --color-fondo-aviso: #2F261A;
+  --color-fondo-error: #331F1D;
+  --color-fondo-info: #1B2A26;
+  --resaltado-definicion: rgba(95, 160, 141, 0.28);
+  --resaltado-formula: rgba(111, 152, 191, 0.28);
+  --resaltado-importante: rgba(217, 164, 91, 0.28);
+  --resaltado-duda: rgba(222, 111, 99, 0.28);
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+  <meta name="theme-color" content="#F4EFE6">
+  <meta name="description" content="Biblioteca técnica personal para leer y estudiar libros de ingeniería en PDF desde el teléfono.">
+  <title>Folio Técnico — Biblioteca de estudio</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+
+  <!-- Tipografías: Source Serif 4, Literata (lectura) e IBM Plex Sans (controles).
+       El Service Worker las cachea localmente al primer uso para lectura sin internet. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+  <!-- Estilos modulares -->
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/biblioteca.css">
+  <link rel="stylesheet" href="./styles/lector.css">
+  <link rel="stylesheet" href="./styles/estudio.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <section id="vista-biblioteca" class="vista vista--activa" aria-label="Biblioteca"></section>
+    <section id="vista-lector" class="vista" aria-label="Lector de PDF" hidden></section>
+  </div>
+
+  <div id="capa-paneles" class="capa-paneles" aria-live="polite"></div>
+  <div id="capa-notificaciones" class="capa-notificaciones" role="region" aria-label="Notificaciones"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
